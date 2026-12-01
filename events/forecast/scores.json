@@ -2,9 +2,9 @@
  "meta": {
   "built_by": "pipeline/score_forecasts.py",
   "task": "42-forecast-scoring (docs/tasks/42-forecast-scoring.md), part A",
-  "generated_at": "2026-11-27T05:43:20+00:00",
+  "generated_at": "2026-12-01T05:49:49+00:00",
   "method": "Every archived forecast run is compared with what the IMERG satellite later measured for the same cell and day. Brier scores use the run's chance of at least 20 / 40 mm against the observed total; the climatology baseline is that cell's own frequency of such days in the April-November window (the year-months the catalog searched, 2014 onward), and skill = 1 - Brier / Brier_climatology. A medium or high level counts as a warning, scored as hits, misses and false alarms against IMERG >= 40 mm in that cell and against a flood reported within 5 km (the same rule as pipeline/forecast.py). Grouped by lead time, day 1 to day 7. Below 30 scored cell-days for a lead day, enough_data is false.",
-  "imerg_last_day": "2026-11-26",
+  "imerg_last_day": "2026-11-29",
   "archive_runs": [
    "2026-10-21-1933.json",
    "2026-10-21-2116.json",
@@ -45,7 +45,11 @@
    "2026-11-24.json",
    "2026-11-25.json",
    "2026-11-26.json",
-   "2026-11-27.json"
+   "2026-11-27.json",
+   "2026-11-28.json",
+   "2026-11-29.json",
+   "2026-11-30.json",
+   "2026-12-01.json"
   ],
   "archive_first_run_date": "2026-10-21-1933",
   "calibrated_runs": [
@@ -85,23 +89,27 @@
    "2026-11-24.json",
    "2026-11-25.json",
    "2026-11-26.json",
-   "2026-11-27.json"
+   "2026-11-27.json",
+   "2026-11-28.json",
+   "2026-11-29.json",
+   "2026-11-30.json",
+   "2026-12-01.json"
   ],
   "calibration": "Runs listed in calibrated_runs carry CALIBRATED rain (quantile mapping fitted by pipeline/calibrate.py; see each run's meta.calibration): their chance fields and median_mm are IMERG-equivalent, and raw_median_mm keeps the uncalibrated median beside it. Runs before that are raw, so the Brier and warning scores mix the two regimes while the archive fills. median_ge_40mm scores the raw and the calibrated median of the calibrated runs against IMERG >= 40 mm, so the calibration's effect on the medians shows there first.",
   "imerg_refresh": "The IMERG history (events/rain_history_grid_daily.json) is refreshed separately: run pipeline/imerg_history_grid.py first (it needs Earthdata credentials), then run this script. Days the satellite record does not yet cover are not scored.",
   "note": null
  },
- "n_scored": 16184,
+ "n_scored": 17612,
  "enough_data": true,
  "totals": {
-  "n_scored": 16184,
+  "n_scored": 17612,
   "enough_data": true,
-  "brier_ge_20mm": 0.0174,
-  "brier_clim_ge_20mm": 0.0238,
-  "skill_ge_20mm": 0.269,
-  "brier_ge_40mm": 0.0027,
-  "brier_clim_ge_40mm": 0.0028,
-  "skill_ge_40mm": 0.0439,
+  "brier_ge_20mm": 0.016,
+  "brier_clim_ge_20mm": 0.0226,
+  "skill_ge_20mm": 0.2922,
+  "brier_ge_40mm": 0.0025,
+  "brier_clim_ge_40mm": 0.0026,
+  "skill_ge_40mm": 0.0663,
   "vs_imerg_ge_40mm": {
    "hits": 4,
    "misses": 30,
@@ -113,7 +121,7 @@
    "false_alarms": 150
   },
   "median_ge_40mm": {
-   "n_scored_calibrated_runs": 15708,
+   "n_scored_calibrated_runs": 17136,
    "raw": {
     "hits": 0,
     "misses": 33,
@@ -136,14 +144,14 @@
  "by_lead_day": [
   {
    "lead_day": 1,
-   "n_scored": 2516,
+   "n_scored": 2720,
    "enough_data": true,
-   "brier_ge_20mm": 0.017,
-   "brier_clim_ge_20mm": 0.0227,
-   "skill_ge_20mm": 0.2515,
-   "brier_ge_40mm": 0.0035,
-   "brier_clim_ge_40mm": 0.0027,
-   "skill_ge_40mm": -0.2909,
+   "brier_ge_20mm": 0.0158,
+   "brier_clim_ge_20mm": 0.0217,
+   "skill_ge_20mm": 0.2732,
+   "brier_ge_40mm": 0.0032,
+   "brier_clim_ge_40mm": 0.0025,
+   "skill_ge_40mm": -0.2637,
    "vs_imerg_ge_40mm": {
     "hits": 3,
     "misses": 2,
@@ -153,6 +161,108 @@
     "hits": 0,
     "misses": 0,
     "false_alarms": 72
+   },
+   "median_ge_40mm": {
+    "n_scored_calibrated_runs": 2652,
+    "raw": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    },
+    "calibrated": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    }
+   }
+  },
+  {
+   "lead_day": 2,
+   "n_scored": 2652,
+   "enough_data": true,
+   "brier_ge_20mm": 0.0142,
+   "brier_clim_ge_20mm": 0.022,
+   "skill_ge_20mm": 0.3538,
+   "brier_ge_40mm": 0.0031,
+   "brier_clim_ge_40mm": 0.0026,
+   "skill_ge_40mm": -0.215,
+   "vs_imerg_ge_40mm": {
+    "hits": 1,
+    "misses": 4,
+    "false_alarms": 58
+   },
+   "vs_flood_reported_5km": {
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 59
+   },
+   "median_ge_40mm": {
+    "n_scored_calibrated_runs": 2584,
+    "raw": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    },
+    "calibrated": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    }
+   }
+  },
+  {
+   "lead_day": 3,
+   "n_scored": 2584,
+   "enough_data": true,
+   "brier_ge_20mm": 0.016,
+   "brier_clim_ge_20mm": 0.0224,
+   "skill_ge_20mm": 0.2852,
+   "brier_ge_40mm": 0.0025,
+   "brier_clim_ge_40mm": 0.0026,
+   "skill_ge_40mm": 0.068,
+   "vs_imerg_ge_40mm": {
+    "hits": 0,
+    "misses": 5,
+    "false_alarms": 19
+   },
+   "vs_flood_reported_5km": {
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 19
+   },
+   "median_ge_40mm": {
+    "n_scored_calibrated_runs": 2516,
+    "raw": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    },
+    "calibrated": {
+     "hits": 0,
+     "misses": 5,
+     "false_alarms": 0
+    }
+   }
+  },
+  {
+   "lead_day": 4,
+   "n_scored": 2516,
+   "enough_data": true,
+   "brier_ge_20mm": 0.0152,
+   "brier_clim_ge_20mm": 0.0227,
+   "skill_ge_20mm": 0.3312,
+   "brier_ge_40mm": 0.002,
+   "brier_clim_ge_40mm": 0.0027,
+   "skill_ge_40mm": 0.2474,
+   "vs_imerg_ge_40mm": {
+    "hits": 0,
+    "misses": 5,
+    "false_alarms": 0
+   },
+   "vs_flood_reported_5km": {
+    "hits": 0,
+    "misses": 0,
+    "false_alarms": 0
    },
    "median_ge_40mm": {
     "n_scored_calibrated_runs": 2448,
@@ -169,24 +279,24 @@
    }
   },
   {
-   "lead_day": 2,
+   "lead_day": 5,
    "n_scored": 2448,
    "enough_data": true,
-   "brier_ge_20mm": 0.0154,
+   "brier_ge_20mm": 0.0168,
    "brier_clim_ge_20mm": 0.0231,
-   "skill_ge_20mm": 0.3334,
-   "brier_ge_40mm": 0.0034,
+   "skill_ge_20mm": 0.2732,
+   "brier_ge_40mm": 0.0022,
    "brier_clim_ge_40mm": 0.0027,
-   "skill_ge_40mm": -0.242,
+   "skill_ge_40mm": 0.2094,
    "vs_imerg_ge_40mm": {
-    "hits": 1,
-    "misses": 4,
-    "false_alarms": 58
+    "hits": 0,
+    "misses": 5,
+    "false_alarms": 0
    },
    "vs_flood_reported_5km": {
     "hits": 0,
     "misses": 0,
-    "false_alarms": 59
+    "false_alarms": 0
    },
    "median_ge_40mm": {
     "n_scored_calibrated_runs": 2380,
@@ -203,129 +313,27 @@
    }
   },
   {
-   "lead_day": 3,
+   "lead_day": 6,
    "n_scored": 2380,
    "enough_data": true,
-   "brier_ge_20mm": 0.0174,
+   "brier_ge_20mm": 0.0166,
    "brier_clim_ge_20mm": 0.0235,
-   "skill_ge_20mm": 0.2616,
-   "brier_ge_40mm": 0.0027,
+   "skill_ge_20mm": 0.2957,
+   "brier_ge_40mm": 0.0022,
    "brier_clim_ge_40mm": 0.0028,
-   "skill_ge_40mm": 0.0445,
+   "skill_ge_40mm": 0.2111,
    "vs_imerg_ge_40mm": {
     "hits": 0,
     "misses": 5,
-    "false_alarms": 19
+    "false_alarms": 0
    },
    "vs_flood_reported_5km": {
     "hits": 0,
     "misses": 0,
-    "false_alarms": 19
+    "false_alarms": 0
    },
    "median_ge_40mm": {
     "n_scored_calibrated_runs": 2312,
-    "raw": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    },
-    "calibrated": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    }
-   }
-  },
-  {
-   "lead_day": 4,
-   "n_scored": 2312,
-   "enough_data": true,
-   "brier_ge_20mm": 0.0165,
-   "brier_clim_ge_20mm": 0.0239,
-   "skill_ge_20mm": 0.3092,
-   "brier_ge_40mm": 0.0022,
-   "brier_clim_ge_40mm": 0.0028,
-   "skill_ge_40mm": 0.2294,
-   "vs_imerg_ge_40mm": {
-    "hits": 0,
-    "misses": 5,
-    "false_alarms": 0
-   },
-   "vs_flood_reported_5km": {
-    "hits": 0,
-    "misses": 0,
-    "false_alarms": 0
-   },
-   "median_ge_40mm": {
-    "n_scored_calibrated_runs": 2244,
-    "raw": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    },
-    "calibrated": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    }
-   }
-  },
-  {
-   "lead_day": 5,
-   "n_scored": 2244,
-   "enough_data": true,
-   "brier_ge_20mm": 0.0183,
-   "brier_clim_ge_20mm": 0.0244,
-   "skill_ge_20mm": 0.2486,
-   "brier_ge_40mm": 0.0024,
-   "brier_clim_ge_40mm": 0.0029,
-   "skill_ge_40mm": 0.1892,
-   "vs_imerg_ge_40mm": {
-    "hits": 0,
-    "misses": 5,
-    "false_alarms": 0
-   },
-   "vs_flood_reported_5km": {
-    "hits": 0,
-    "misses": 0,
-    "false_alarms": 0
-   },
-   "median_ge_40mm": {
-    "n_scored_calibrated_runs": 2176,
-    "raw": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    },
-    "calibrated": {
-     "hits": 0,
-     "misses": 5,
-     "false_alarms": 0
-    }
-   }
-  },
-  {
-   "lead_day": 6,
-   "n_scored": 2176,
-   "enough_data": true,
-   "brier_ge_20mm": 0.0181,
-   "brier_clim_ge_20mm": 0.0249,
-   "skill_ge_20mm": 0.272,
-   "brier_ge_40mm": 0.0024,
-   "brier_clim_ge_40mm": 0.003,
-   "skill_ge_40mm": 0.1935,
-   "vs_imerg_ge_40mm": {
-    "hits": 0,
-    "misses": 5,
-    "false_alarms": 0
-   },
-   "vs_flood_reported_5km": {
-    "hits": 0,
-    "misses": 0,
-    "false_alarms": 0
-   },
-   "median_ge_40mm": {
-    "n_scored_calibrated_runs": 2108,
     "raw": {
      "hits": 0,
      "misses": 4,
@@ -340,14 +348,14 @@
   },
   {
    "lead_day": 7,
-   "n_scored": 2108,
+   "n_scored": 2312,
    "enough_data": true,
-   "brier_ge_20mm": 0.0196,
-   "brier_clim_ge_20mm": 0.0246,
-   "skill_ge_20mm": 0.2015,
-   "brier_ge_40mm": 0.002,
-   "brier_clim_ge_40mm": 0.0026,
-   "skill_ge_40mm": 0.2333,
+   "brier_ge_20mm": 0.0179,
+   "brier_clim_ge_20mm": 0.0232,
+   "skill_ge_20mm": 0.2284,
+   "brier_ge_40mm": 0.0018,
+   "brier_clim_ge_40mm": 0.0024,
+   "skill_ge_40mm": 0.2548,
    "vs_imerg_ge_40mm": {
     "hits": 0,
     "misses": 4,
@@ -359,7 +367,7 @@
     "false_alarms": 0
    },
    "median_ge_40mm": {
-    "n_scored_calibrated_runs": 2040,
+    "n_scored_calibrated_runs": 2244,
     "raw": {
      "hits": 0,
      "misses": 4,
